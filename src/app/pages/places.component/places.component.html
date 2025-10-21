@@ -1,0 +1,19 @@
+<h2>Lugares</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Categoría</th>
+      <th>Horario</th>
+      <th>Cuota</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let place of places" [routerLink]="['/places', place.id]" style="cursor: pointer;">
+      <td>{{ place.nombre }}</td>
+      <td>{{ place.categoria }}</td>
+      <td>{{ place.horario }}</td>
+      <td>{{ place.cuotaEntrada | currency }}</td>
+    </tr>
+  </tbody>
+</table>

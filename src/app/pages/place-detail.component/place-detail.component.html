@@ -1,0 +1,21 @@
+<div *ngIf="place">
+  <h2>{{ place.nombre }}</h2>
+  <p>{{ place.descripcion }}</p>
+  <p><strong>Categoría:</strong> {{ place.categoria }}</p>
+  <p><strong>Horario:</strong> {{ place.horario }}</p>
+  <p><strong>Altitud:</strong> {{ place.altitud }} m</p>
+  <p><strong>Accesible:</strong> {{ place.accesible ? 'Sí' : 'No' }}</p>
+  <p><strong>Cuota de entrada:</strong> {{ place.cuotaEntrada | currency }}</p>
+
+  <div>
+    <h3>Amenities:</h3>
+    <span *ngFor="let amenity of place.amenities">{{ amenity }}</span>
+  </div>
+
+  <div>
+    <h3>Fotos:</h3>
+    <img *ngFor="let foto of place.fotos" [src]="foto" [alt]="'Foto de ' + place.nombre" width="150">
+  </div>
+
+  <div id="mini-map" style="width: 100%; height: 300px; margin-top: 20px;"></div>
+</div>
